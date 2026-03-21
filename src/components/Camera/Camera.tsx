@@ -207,8 +207,8 @@ const shouldSwitchToCamera = async (currentFacingMode: FacingMode): Promise<stri
     await navigator.mediaDevices.enumerateDevices().then((devices) => {
       const videoDevices = devices.filter((i) => i.kind == 'videoinput');
       videoDevices.forEach((device) => {
-        const capabilities = (device as InputDeviceInfo).getCapabilities();
-        if (capabilities.facingMode && capabilities.facingMode.indexOf('environment') >= 0 && capabilities.deviceId) {
+        const capabilities = (device as InputDeviceInfo).getCapabilities?.();
+        if (capabilities?.facingMode && capabilities.facingMode.indexOf('environment') >= 0 && capabilities?.deviceId) {
           cameras.push(capabilities.deviceId);
         }
       });
